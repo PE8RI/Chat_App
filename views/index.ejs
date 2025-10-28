@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatting App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+   
+  <h3>All Chats!</h3>
+ <form method="get" action="/chat/new">
+  <Button>New Chat</Button>
+ </form>
+ <br>
+  <%for(let chat of chats) 
+   {%>
+    <div class="chat">
+      <p>From:<%=chat.from%></p>
+      <div class="msg">
+        <p><%=chat.msg%></p> 
+        <form method="GET" action="/chat/<%=chat._id%>/edit">
+         <button>Edit</button>  
+        </form> 
+        <form method="POST" action="/chat/<%=chat._id%>?method=DELETE">
+         <button>Delete</button>  
+        </form> 
+      </div>
+      
+      <p>Recieved by: <%=chat.to%></p>
+      <hr>
+      <p><%=chat.Created_At.toString().split(" ")[4]%></p>
+      <p><%=chat.Created_At.toString().split(" ").slice(0,4).join("-")%></p>
+      </div>
+       <br>
+       <br>
+      
+     <%}%>
+</body>
+</html>
